@@ -1,0 +1,404 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reforma na Rodovia Pneus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: faixa de cabeçalho com marca de pista, depois coluna única de leitura (máx. 1120px) com tabelas roláveis. */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #1a1d21; --muted: #5b6470; --line: #d9dde3;
+  --accent: #d69a00; --accent-ink: #7f5800; --sobe: #b3392f; --cai: #2c7a4b;
+  --antigo: #9aa3ae; --novo: #d69a00;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111316; --surface: #191c20; --ink: #e8eaed; --muted: #9ba3ad; --line: #2b3037;
+  --accent: #f2b417; --accent-ink: #f2b417; --sobe: #f0786c; --cai: #5cc48a;
+  --antigo: #5d6670; --novo: #f2b417; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111316; --surface: #191c20; --ink: #e8eaed; --muted: #9ba3ad; --line: #2b3037;
+  --accent: #f2b417; --accent-ink: #f2b417; --sobe: #f0786c; --cai: #5cc48a;
+  --antigo: #5d6670; --novo: #f2b417; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.topo { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.topo .wrap { padding-block: 28px 22px; display: grid; gap: 10px; }
+.pista { height: 4px; background: repeating-linear-gradient(90deg, var(--accent) 0 28px, transparent 28px 46px); }
+.eyebrow { font-family: var(--f-num); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.08; }
+h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: .005em; }
+h2 { font-size: 28px; }
+h3 { font-size: 21px; }
+.lead { max-width: 68ch; color: var(--muted); margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chip { font-family: var(--f-num); font-size: 12px; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; color: var(--muted); background: var(--bg); }
+.chip b { color: var(--ink); font-weight: 600; }
+main.wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+section { display: grid; gap: 14px; min-width: 0; }
+section > p { margin: 0; max-width: 72ch; }
+.fatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.fato { background: var(--surface); padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.fato .rot { font-size: 13px; color: var(--muted); }
+.fato .val { font-family: var(--f-display); font-size: 38px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.fato .sub { font-size: 13px; color: var(--muted); }
+.sobe { color: var(--sobe); } .cai { color: var(--cai); } .igual { color: var(--muted); }
+.tabela { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 9px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-family: var(--f-num); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, td .n { font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 13px; }
+td .cod { display: block; font-family: var(--f-num); font-size: 11px; color: var(--muted); }
+td.destaque { font-weight: 600; }
+.grupo td { background: var(--bg); font-family: var(--f-num); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-block: 6px; }
+.spark { display: block; }
+.spark .zero { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 2; }
+.grafico { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 10px 6px; overflow-x: auto; }
+.barras { width: 100%; min-width: 520px; height: auto; display: block; }
+.barras .grade { stroke: var(--line); stroke-width: 1; }
+.barras .eixo { fill: var(--muted); font-family: var(--f-num); font-size: 11px; }
+.barras .valor { fill: var(--ink); font-family: var(--f-num); font-size: 11px; font-weight: 600; }
+.b-antigo { fill: var(--antigo); } .b-novo { fill: var(--novo); }
+.legenda { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); padding: 0 6px 8px; }
+.legenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+details + details { margin-top: -6px; }
+summary { cursor: pointer; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-family: var(--f-num); color: var(--accent-ink); width: 1ch; }
+details[open] summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+summary .nome { font-family: var(--f-display); font-size: 20px; font-weight: 600; }
+summary .meta { font-size: 13px; color: var(--muted); }
+.detalhe { padding: 0 16px 16px; display: grid; gap: 12px; min-width: 0; }
+.detalhe .tabela { border-radius: 4px; }
+.detalhe p { margin: 0; max-width: 78ch; font-size: 14px; }
+.memoria { font-size: 13px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; max-width: 78ch; }
+.nota-ano { font-family: var(--f-num); font-size: 11px; color: var(--muted); }
+ul.hipoteses { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 80ch; }
+footer { color: var(--muted); font-size: 13px; }
+footer .wrap { padding-block: 0 40px; }
+</style>
+</head><body>
+<header class="topo"><div class="wrap">
+<p class="eyebrow">Simulação de impacto da Reforma Tributária do Consumo · 2026 a 2033</p>
+<h1>Rodovia Pneus (exemplo)</h1>
+<p class="lead">Revenda de pneus com oficina de alinhamento e balanceamento, em São Paulo/SP. Empresa fictícia.</p>
+<div class="chips">
+<span class="chip"><b>SP</b> · município 3550308</span>
+<span class="chip">regime atual <b>Lucro Presumido</b></span>
+<span class="chip">cenário <b>tcu-cgibs</b> · CBS 11,30% + IBS 18,70%</span>
+<span class="chip">calculadora RFB <b>1.7.3</b> · banco V0074</span>
+<span class="chip">gerado em 27/11/2026</span>
+</div></div></header><div class="pista" aria-hidden="true"></div>
+<main class="wrap">
+<section><h2>O que muda</h2><div class="fatos">
+<div class="fato"><span class="rot">Mercadorias em 2033</span><span class="val cai">−7,7%</span><span class="sub">Variação média do preço, mantendo a margem em reais, ponderada pelo faturamento</span></div>
+<div class="fato"><span class="rot">Serviços em 2033</span><span class="val sobe">+14,9%</span><span class="sub">Variação média do preço para manter a margem do serviço</span></div>
+<div class="fato"><span class="rot">Tributos recolhidos por mês</span><span class="val igual">4,9 → 33,3 mil</span><span class="sub">Hoje × 2033, em R$. A CBS/IBS passa a ser apurada pela loja, com crédito do que paga ao fornecedor</span></div>
+<div class="fato"><span class="rot">Custo líquido para cliente empresa</span><span class="val cai">−31,4%</span><span class="sub">Pneu caminhão 295/80 R22.5 (frota): preço menos o crédito de CBS/IBS do comprador, em 2033</span></div>
+</div></section>
+<section><h2>Preço para manter a margem</h2>
+<p>Preço ao consumidor, com CBS e IBS incluídos, que preserva a margem em reais de hoje. A última coluna mostra o outro caminho: o que acontece com a margem se o preço não mudar.</p>
+<div class="tabela"><table><thead><tr><th>Produto</th><th>Hoje</th>
+<th>2027</th>
+<th>2029</th>
+<th>2031</th>
+<th>2033</th>
+<th>2033 × hoje</th><th>Trajetória</th><th>Margem com preço fixo, 2033</th></tr></thead><tbody>
+<tr class="grupo"><td colspan="9">Mercadorias</td></tr>
+<tr><td>Pneu 175/70 R13<span class="cod">NCM 40111000</span></td>
+<td class="n">R$ 389,90</td>
+<td class="n">R$ 381,64</td>
+<td class="n">R$ 381,04</td>
+<td class="n">R$ 379,11</td>
+<td class="n">R$ 365,08</td>
+<td class="n destaque cai">−6,4%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: −6,4%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.3 L50.2,21.3 L66.0,21.5 L81.8,21.7 L97.5,22.0 L113.2,22.3 L129.0,25.6 L129.0,19.2 L3.0,19.2 Z" fill="var(--cai)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.3 L50.2,21.3 L66.0,21.5 L81.8,21.7 L97.5,22.0 L113.2,22.3 L129.0,25.6" fill="none" stroke="var(--cai)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="25.6" r="2.6" fill="var(--cai)"/></svg></td>
+<td class="n cai">+15,3% <span class="cod">R$ 143,98 por unidade</span></td></tr>
+<tr><td>Pneu 195/55 R15<span class="cod">NCM 40111000</span></td>
+<td class="n">R$ 579,90</td>
+<td class="n">R$ 567,44</td>
+<td class="n">R$ 566,53</td>
+<td class="n">R$ 563,61</td>
+<td class="n">R$ 542,56</td>
+<td class="n destaque cai">−6,4%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: −6,4%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.4 L50.2,21.4 L66.0,21.5 L81.8,21.8 L97.5,22.0 L113.2,22.4 L129.0,25.7 L129.0,19.2 L3.0,19.2 Z" fill="var(--cai)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.4 L50.2,21.4 L66.0,21.5 L81.8,21.8 L97.5,22.0 L113.2,22.4 L129.0,25.7" fill="none" stroke="var(--cai)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="25.7" r="2.6" fill="var(--cai)"/></svg></td>
+<td class="n cai">+15,5% <span class="cod">R$ 213,63 por unidade</span></td></tr>
+<tr><td>Pneu SUV 225/65 R17<span class="cod">NCM 40111000</span></td>
+<td class="n">R$ 949,90</td>
+<td class="n">R$ 926,95</td>
+<td class="n">R$ 925,02</td>
+<td class="n">R$ 919,46</td>
+<td class="n">R$ 881,78</td>
+<td class="n destaque cai">−7,2%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: −7,2%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.6 L50.2,21.6 L66.0,21.8 L81.8,22.1 L97.5,22.4 L113.2,22.8 L129.0,26.4 L129.0,19.2 L3.0,19.2 Z" fill="var(--cai)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.6 L50.2,21.6 L66.0,21.8 L81.8,22.1 L97.5,22.4 L113.2,22.8 L129.0,26.4" fill="none" stroke="var(--cai)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="26.4" r="2.6" fill="var(--cai)"/></svg></td>
+<td class="n cai">+18,1% <span class="cod">R$ 342,30 por unidade</span></td></tr>
+<tr><td>Pneu moto 100/80-18<span class="cod">NCM 40114000</span></td>
+<td class="n">R$ 289,90</td>
+<td class="n">R$ 284,16</td>
+<td class="n">R$ 283,77</td>
+<td class="n">R$ 282,47</td>
+<td class="n">R$ 272,54</td>
+<td class="n destaque cai">−6,0%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: −6,0%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.2 L50.2,21.2 L66.0,21.3 L81.8,21.5 L97.5,21.8 L113.2,22.1 L129.0,25.2 L129.0,19.2 L3.0,19.2 Z" fill="var(--cai)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,21.2 L50.2,21.2 L66.0,21.3 L81.8,21.5 L97.5,21.8 L113.2,22.1 L129.0,25.2" fill="none" stroke="var(--cai)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="25.2" r="2.6" fill="var(--cai)"/></svg></td>
+<td class="n cai">+14,1% <span class="cod">R$ 108,25 por unidade</span></td></tr>
+<tr><td>Pneu caminhão 295/80 R22.5 (frota)<span class="cod">NCM 40112090</span></td>
+<td class="n">R$ 2.690,00</td>
+<td class="n">R$ 2.589,25</td>
+<td class="n">R$ 2.578,44</td>
+<td class="n">R$ 2.551,41</td>
+<td class="n">R$ 2.400,27</td>
+<td class="n destaque cai">−10,8%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: −10,8%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,23.0 L50.2,23.0 L66.0,23.4 L81.8,23.8 L97.5,24.4 L113.2,25.0 L129.0,30.0 L129.0,19.2 L3.0,19.2 Z" fill="var(--cai)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,23.0 L50.2,23.0 L66.0,23.4 L81.8,23.8 L97.5,24.4 L113.2,25.0 L129.0,30.0" fill="none" stroke="var(--cai)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="30.0" r="2.6" fill="var(--cai)"/></svg></td>
+<td class="n cai">+34,8% <span class="cod">R$ 862,87 por unidade</span></td></tr>
+<tr><td>Roda liga leve aro 15<span class="cod">NCM 87087090</span></td>
+<td class="n">R$ 489,90</td>
+<td class="n">R$ 495,56</td>
+<td class="n">R$ 494,03</td>
+<td class="n">R$ 489,96</td>
+<td class="n">R$ 465,48</td>
+<td class="n destaque cai">−5,0%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: −5,0%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,18.1 L50.2,18.1 L66.0,18.4 L81.8,18.8 L97.5,19.2 L113.2,19.7 L129.0,24.2 L129.0,19.2 L3.0,19.2 Z" fill="var(--cai)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,18.1 L50.2,18.1 L66.0,18.4 L81.8,18.8 L97.5,19.2 L113.2,19.7 L129.0,24.2" fill="none" stroke="var(--cai)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="24.2" r="2.6" fill="var(--cai)"/></svg></td>
+<td class="n cai">+11,1% <span class="cod">R$ 188,68 por unidade</span></td></tr>
+<tr class="grupo"><td colspan="9">Serviços</td></tr>
+<tr><td>Alinhamento<span class="cod">NBS 120013110</span></td>
+<td class="n">R$ 120,00</td>
+<td class="n">R$ 126,47</td>
+<td class="n">R$ 127,66</td>
+<td class="n">R$ 130,02</td>
+<td class="n">R$ 138,26</td>
+<td class="n destaque sobe">+15,2%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: +15,2%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,13.8 L50.2,13.8 L66.0,12.8 L81.8,11.9 L97.5,10.9 L113.2,9.9 L129.0,4.0 L129.0,19.2 L3.0,19.2 Z" fill="var(--sobe)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,13.8 L50.2,13.8 L66.0,12.8 L81.8,11.9 L97.5,10.9 L113.2,9.9 L129.0,4.0" fill="none" stroke="var(--sobe)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="4.0" r="2.6" fill="var(--sobe)"/></svg></td>
+<td class="n sobe">−14,4% <span class="cod">R$ 83,58 por unidade</span></td></tr>
+<tr><td>Balanceamento (4 rodas)<span class="cod">NBS 120013110</span></td>
+<td class="n">R$ 80,00</td>
+<td class="n">R$ 84,11</td>
+<td class="n">R$ 84,85</td>
+<td class="n">R$ 86,32</td>
+<td class="n">R$ 91,47</td>
+<td class="n destaque sobe">+14,3%</td>
+<td><svg class="spark" viewBox="0 0 132 34" width="132" height="34" role="img" aria-label="Preço de hoje a 2033: +14,3%"><line x1="3" x2="129" y1="19.2" y2="19.2" class="zero"/><path d="M3.0,19.2 L18.8,19.2 L34.5,14.1 L50.2,14.1 L66.0,13.2 L81.8,12.2 L97.5,11.3 L113.2,10.4 L129.0,4.9 L129.0,19.2 L3.0,19.2 Z" fill="var(--sobe)" fill-opacity="0.14" stroke="none"/><path d="M3.0,19.2 L18.8,19.2 L34.5,14.1 L50.2,14.1 L66.0,13.2 L81.8,12.2 L97.5,11.3 L113.2,10.4 L129.0,4.9" fill="none" stroke="var(--sobe)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="129.0" cy="4.9" r="2.6" fill="var(--sobe)"/></svg></td>
+<td class="n sobe">−14,0% <span class="cod">R$ 54,26 por unidade</span></td></tr>
+</tbody></table></div>
+<p class="nota-ano">2026 é ano de teste: a CBS (0,9%) e o IBS (0,1%) aparecem na nota, mas são compensados com PIS/COFINS ou dispensados, e o preço não muda.</p></section>
+<section><h2>Quanto a loja recolhe por mês</h2>
+<p>Soma de ICMS, PIS/COFINS, ISS, CBS e IBS que a própria loja paga, já descontados os créditos, com o volume mensal do catálogo e o preço que mantém a margem. Hoje grande parte do imposto dos pneus é paga pelo fabricante (ICMS-ST e PIS/COFINS monofásico). Com a CBS/IBS, cada elo da cadeia recolhe sobre o próprio valor agregado, e o pagamento passa a sair da loja.</p>
+<div class="grafico"><div class="legenda"><span style="--c: var(--antigo)">ICMS, PIS/COFINS e ISS</span><span style="--c: var(--novo)">CBS e IBS (débito menos crédito)</span><span>valores em R$ mil por mês</span></div>
+<svg viewBox="0 0 720 260" class="barras" role="img" aria-label="Tributos recolhidos pela loja por mês, de hoje a 2033"><line x1="56" x2="708" y1="226.0" y2="226.0" class="grade"/><text x="48" y="230.0" text-anchor="end" class="eixo">0 mil</text><line x1="56" x2="708" y1="176.0" y2="176.0" class="grade"/><text x="48" y="180.0" text-anchor="end" class="eixo">10 mil</text><line x1="56" x2="708" y1="126.0" y2="126.0" class="grade"/><text x="48" y="130.0" text-anchor="end" class="eixo">20 mil</text><line x1="56" x2="708" y1="76.0" y2="76.0" class="grade"/><text x="48" y="80.0" text-anchor="end" class="eixo">30 mil</text><line x1="56" x2="708" y1="26.0" y2="26.0" class="grade"/><text x="48" y="30.0" text-anchor="end" class="eixo">40 mil</text><rect x="71.2" y="201.4" width="42.0" height="24.6" class="b-antigo"><title>Tributos antigos: R$ 4.913</title></rect><text x="92.2" y="194.4" text-anchor="middle" class="valor">4,9</text><text x="92.2" y="244" text-anchor="middle" class="eixo">hoje</text><rect x="143.7" y="201.4" width="42.0" height="24.6" class="b-antigo"><title>Tributos antigos: R$ 4.913</title></rect><text x="164.7" y="194.4" text-anchor="middle" class="valor">4,9</text><text x="164.7" y="244" text-anchor="middle" class="eixo">2026</text><rect x="216.1" y="212.5" width="42.0" height="13.5" class="b-antigo"><title>Tributos antigos: R$ 2.701</title></rect><rect x="216.1" y="128.3" width="42.0" height="84.1" class="b-novo"><title>CBS/IBS líquido: R$ 16.830</title></rect><text x="237.1" y="121.3" text-anchor="middle" class="valor">19,5</text><text x="237.1" y="244" text-anchor="middle" class="eixo">2027</text><rect x="288.5" y="212.5" width="42.0" height="13.5" class="b-antigo"><title>Tributos antigos: R$ 2.701</title></rect><rect x="288.5" y="128.3" width="42.0" height="84.1" class="b-novo"><title>CBS/IBS líquido: R$ 16.830</title></rect><text x="309.6" y="121.3" text-anchor="middle" class="valor">19,5</text><text x="309.6" y="244" text-anchor="middle" class="eixo">2028</text><rect x="361.0" y="213.9" width="42.0" height="12.1" class="b-antigo"><title>Tributos antigos: R$ 2.413</title></rect><rect x="361.0" y="118.3" width="42.0" height="95.6" class="b-novo"><title>CBS/IBS líquido: R$ 19.121</title></rect><text x="382.0" y="111.3" text-anchor="middle" class="valor">21,5</text><text x="382.0" y="244" text-anchor="middle" class="eixo">2029</text><rect x="433.4" y="215.4" width="42.0" height="10.6" class="b-antigo"><title>Tributos antigos: R$ 2.129</title></rect><rect x="433.4" y="109.0" width="42.0" height="106.3" class="b-novo"><title>CBS/IBS líquido: R$ 21.267</title></rect><text x="454.4" y="102.0" text-anchor="middle" class="valor">23,4</text><text x="454.4" y="244" text-anchor="middle" class="eixo">2030</text><rect x="505.9" y="216.8" width="42.0" height="9.2" class="b-antigo"><title>Tributos antigos: R$ 1.849</title></rect><rect x="505.9" y="100.4" width="42.0" height="116.3" class="b-novo"><title>CBS/IBS líquido: R$ 23.269</title></rect><text x="526.9" y="93.4" text-anchor="middle" class="valor">25,1</text><text x="526.9" y="244" text-anchor="middle" class="eixo">2031</text><rect x="578.3" y="218.1" width="42.0" height="7.9" class="b-antigo"><title>Tributos antigos: R$ 1.573</title></rect><rect x="578.3" y="92.5" width="42.0" height="125.6" class="b-novo"><title>CBS/IBS líquido: R$ 25.128</title></rect><text x="599.3" y="85.5" text-anchor="middle" class="valor">26,7</text><text x="599.3" y="244" text-anchor="middle" class="eixo">2032</text><rect x="650.8" y="59.4" width="42.0" height="166.6" class="b-novo"><title>CBS/IBS líquido: R$ 33.319</title></rect><text x="671.8" y="52.4" text-anchor="middle" class="valor">33,3</text><text x="671.8" y="244" text-anchor="middle" class="eixo">2033</text></svg>
+</div>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Faturamento</th><th>Margem bruta</th><th>Tributos recolhidos</th><th>dos quais CBS/IBS</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 278.709</td><td class="n">R$ 111.056</td><td class="n">R$ 4.913</td><td class="n">R$ 0</td></tr>
+<tr><td>2026</td><td class="n">R$ 278.709</td><td class="n">R$ 111.056</td><td class="n">R$ 4.913</td><td class="n">R$ 0</td></tr>
+<tr><td>2027</td><td class="n">R$ 276.051</td><td class="n">R$ 111.056</td><td class="n">R$ 19.530</td><td class="n">R$ 16.830</td></tr>
+<tr><td>2028</td><td class="n">R$ 276.051</td><td class="n">R$ 111.056</td><td class="n">R$ 19.530</td><td class="n">R$ 16.830</td></tr>
+<tr><td>2029</td><td class="n">R$ 276.069</td><td class="n">R$ 111.056</td><td class="n">R$ 21.534</td><td class="n">R$ 19.121</td></tr>
+<tr><td>2030</td><td class="n">R$ 275.944</td><td class="n">R$ 111.056</td><td class="n">R$ 23.396</td><td class="n">R$ 21.267</td></tr>
+<tr><td>2031</td><td class="n">R$ 275.685</td><td class="n">R$ 111.056</td><td class="n">R$ 25.118</td><td class="n">R$ 23.269</td></tr>
+<tr><td>2032</td><td class="n">R$ 275.284</td><td class="n">R$ 111.056</td><td class="n">R$ 26.702</td><td class="n">R$ 25.128</td></tr>
+<tr><td>2033</td><td class="n">R$ 269.990</td><td class="n">R$ 111.056</td><td class="n">R$ 33.319</td><td class="n">R$ 33.319</td></tr>
+</tbody></table></div></section>
+<section><h2>E se a alíquota for outra?</h2>
+<p>As alíquotas de referência definitivas ainda não foram fixadas. Variação do preço em 2033, mantendo a margem, em cada cenário:</p>
+<div class="tabela"><table><thead><tr><th>Produto</th>
+<th>tcu-cgibs<br>30,00%</th>
+<th>cgibs<br>27,91%</th>
+<th>trava-26-5<br>26,50%</th>
+</tr></thead><tbody>
+<tr><td>Pneu 175/70 R13</td>
+<td class="n cai">−6,4%</td>
+<td class="n cai">−7,9%</td>
+<td class="n cai">−8,9%</td>
+</tr>
+<tr><td>Pneu 195/55 R15</td>
+<td class="n cai">−6,4%</td>
+<td class="n cai">−7,9%</td>
+<td class="n cai">−9,0%</td>
+</tr>
+<tr><td>Pneu SUV 225/65 R17</td>
+<td class="n cai">−7,2%</td>
+<td class="n cai">−8,7%</td>
+<td class="n cai">−9,7%</td>
+</tr>
+<tr><td>Pneu moto 100/80-18</td>
+<td class="n cai">−6,0%</td>
+<td class="n cai">−7,5%</td>
+<td class="n cai">−8,5%</td>
+</tr>
+<tr><td>Pneu caminhão 295/80 R22.5 (frota)</td>
+<td class="n cai">−10,8%</td>
+<td class="n cai">−12,2%</td>
+<td class="n cai">−13,2%</td>
+</tr>
+<tr><td>Roda liga leve aro 15</td>
+<td class="n cai">−5,0%</td>
+<td class="n cai">−6,5%</td>
+<td class="n cai">−7,5%</td>
+</tr>
+<tr><td>Alinhamento</td>
+<td class="n sobe">+15,2%</td>
+<td class="n sobe">+13,4%</td>
+<td class="n sobe">+12,1%</td>
+</tr>
+<tr><td>Balanceamento (4 rodas)</td>
+<td class="n sobe">+14,3%</td>
+<td class="n sobe">+12,5%</td>
+<td class="n sobe">+11,2%</td>
+</tr>
+</tbody></table></div>
+<ul class="hipoteses">
+<li><b>tcu-cgibs</b>: CBS de 11,3% calculada pelo TCU para 2027 (out/2026, pendente de resolução do Senado) e IBS de 18,7% projetado pelo CGIBS (Resolução CGIBS 14/2026). Total 30,0%.</li>
+<li><b>cgibs</b>: Alíquota-padrão de 27,91% usada pelo CGIBS em jul/2026: CBS 9,21% e IBS 18,70%.</li>
+<li><b>trava-26-5</b>: Referência de 26,5% da LC 214/2025 (estimativa original da Fazenda): CBS 8,8% e IBS 17,7%.</li>
+</ul></section>
+<section><h2>Ano a ano, por produto</h2>
+<p>Cenário que mantém a margem. CBS e IBS vêm da calculadora oficial da Receita Federal. Carga da cadeia é o total de tributos pagos do fabricante ao consumidor, como fração do preço final.</p>
+<details><summary><span class="nome">Pneu 175/70 R13</span><span class="meta">NCM 40111000 · cClassTrib 000001 · carga da cadeia 28,0% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p class="nota-ano">Do tipo utilizado em automóveis de passageiros (incluindo os veículos de uso misto (station wagons) e os automóveis de corrida)</p>
+<p>Hoje: preço R$ 389,90, custo de compra R$ 265,00, dos quais 41,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 155,94. Margem bruta da loja: R$ 124,90.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ICMS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 389,90</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 265,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 124,90</td><td class="n">28,0%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 389,90</td><td class="n">R$ 3,51</td><td class="n">R$ 0,39</td><td class="n">R$ 0,00</td><td class="n">R$ 265,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 124,90</td><td class="n">28,0%</td></tr>
+<tr><td>2027</td><td class="n">R$ 381,64</td><td class="n">R$ 38,40</td><td class="n">R$ 0,34</td><td class="n">R$ 0,00</td><td class="n">R$ 235,62</td><td class="n">R$ 17,62</td><td class="n">R$ 21,12</td><td class="n">R$ 124,90</td><td class="n">26,4%</td></tr>
+<tr><td>2028</td><td class="n">R$ 381,64</td><td class="n">R$ 38,40</td><td class="n">R$ 0,34</td><td class="n">R$ 0,00</td><td class="n">R$ 235,62</td><td class="n">R$ 17,62</td><td class="n">R$ 21,12</td><td class="n">R$ 124,90</td><td class="n">26,4%</td></tr>
+<tr><td>2029</td><td class="n">R$ 381,04</td><td class="n">R$ 38,05</td><td class="n">R$ 6,30</td><td class="n">R$ 0,00</td><td class="n">R$ 232,33</td><td class="n">R$ 20,54</td><td class="n">R$ 23,81</td><td class="n">R$ 124,90</td><td class="n">26,3%</td></tr>
+<tr><td>2030</td><td class="n">R$ 380,20</td><td class="n">R$ 37,35</td><td class="n">R$ 12,36</td><td class="n">R$ 0,00</td><td class="n">R$ 229,04</td><td class="n">R$ 23,45</td><td class="n">R$ 26,26</td><td class="n">R$ 124,90</td><td class="n">26,1%</td></tr>
+<tr><td>2031</td><td class="n">R$ 379,11</td><td class="n">R$ 36,64</td><td class="n">R$ 18,19</td><td class="n">R$ 0,00</td><td class="n">R$ 225,75</td><td class="n">R$ 26,37</td><td class="n">R$ 28,46</td><td class="n">R$ 124,90</td><td class="n">25,9%</td></tr>
+<tr><td>2032</td><td class="n">R$ 377,81</td><td class="n">R$ 35,94</td><td class="n">R$ 23,79</td><td class="n">R$ 0,00</td><td class="n">R$ 222,47</td><td class="n">R$ 29,29</td><td class="n">R$ 30,44</td><td class="n">R$ 124,90</td><td class="n">25,7%</td></tr>
+<tr><td>2033</td><td class="n">R$ 365,08</td><td class="n">R$ 31,73</td><td class="n">R$ 52,51</td><td class="n">R$ 0,00</td><td class="n">R$ 202,72</td><td class="n">R$ 46,78</td><td class="n">R$ 37,46</td><td class="n">R$ 124,90</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 280,84, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Pneu 195/55 R15</span><span class="meta">NCM 40111000 · cClassTrib 000001 · carga da cadeia 28,0% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p class="nota-ano">Do tipo utilizado em automóveis de passageiros (incluindo os veículos de uso misto (station wagons) e os automóveis de corrida)</p>
+<p>Hoje: preço R$ 579,90, custo de compra R$ 395,00, dos quais 41,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 232,45. Margem bruta da loja: R$ 184,90.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ICMS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 579,90</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 395,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 184,90</td><td class="n">28,0%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 579,90</td><td class="n">R$ 5,22</td><td class="n">R$ 0,58</td><td class="n">R$ 0,00</td><td class="n">R$ 395,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 184,90</td><td class="n">28,0%</td></tr>
+<tr><td>2027</td><td class="n">R$ 567,44</td><td class="n">R$ 57,10</td><td class="n">R$ 0,50</td><td class="n">R$ 0,00</td><td class="n">R$ 351,21</td><td class="n">R$ 26,27</td><td class="n">R$ 31,33</td><td class="n">R$ 184,90</td><td class="n">26,5%</td></tr>
+<tr><td>2028</td><td class="n">R$ 567,44</td><td class="n">R$ 57,10</td><td class="n">R$ 0,50</td><td class="n">R$ 0,00</td><td class="n">R$ 351,21</td><td class="n">R$ 26,27</td><td class="n">R$ 31,33</td><td class="n">R$ 184,90</td><td class="n">26,5%</td></tr>
+<tr><td>2029</td><td class="n">R$ 566,53</td><td class="n">R$ 56,57</td><td class="n">R$ 9,37</td><td class="n">R$ 0,00</td><td class="n">R$ 346,30</td><td class="n">R$ 30,61</td><td class="n">R$ 35,33</td><td class="n">R$ 184,90</td><td class="n">26,3%</td></tr>
+<tr><td>2030</td><td class="n">R$ 565,24</td><td class="n">R$ 55,52</td><td class="n">R$ 18,38</td><td class="n">R$ 0,00</td><td class="n">R$ 341,40</td><td class="n">R$ 34,96</td><td class="n">R$ 38,94</td><td class="n">R$ 184,90</td><td class="n">26,2%</td></tr>
+<tr><td>2031</td><td class="n">R$ 563,61</td><td class="n">R$ 54,48</td><td class="n">R$ 27,04</td><td class="n">R$ 0,00</td><td class="n">R$ 336,50</td><td class="n">R$ 39,31</td><td class="n">R$ 42,21</td><td class="n">R$ 184,90</td><td class="n">26,0%</td></tr>
+<tr><td>2032</td><td class="n">R$ 561,63</td><td class="n">R$ 53,43</td><td class="n">R$ 35,36</td><td class="n">R$ 0,00</td><td class="n">R$ 331,59</td><td class="n">R$ 43,65</td><td class="n">R$ 45,14</td><td class="n">R$ 184,90</td><td class="n">25,7%</td></tr>
+<tr><td>2033</td><td class="n">R$ 542,56</td><td class="n">R$ 47,16</td><td class="n">R$ 78,05</td><td class="n">R$ 0,00</td><td class="n">R$ 302,18</td><td class="n">R$ 69,73</td><td class="n">R$ 55,48</td><td class="n">R$ 184,90</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 417,35, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Pneu SUV 225/65 R17</span><span class="meta">NCM 40111000 · cClassTrib 000001 · carga da cadeia 28,6% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p class="nota-ano">Do tipo utilizado em automóveis de passageiros (incluindo os veículos de uso misto (station wagons) e os automóveis de corrida)</p>
+<p>Hoje: preço R$ 949,90, custo de compra R$ 660,00, dos quais 41,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 388,39. Margem bruta da loja: R$ 289,90.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ICMS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 949,90</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 660,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 289,90</td><td class="n">28,6%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 949,90</td><td class="n">R$ 8,55</td><td class="n">R$ 0,95</td><td class="n">R$ 0,00</td><td class="n">R$ 660,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 289,90</td><td class="n">28,6%</td></tr>
+<tr><td>2027</td><td class="n">R$ 926,95</td><td class="n">R$ 93,28</td><td class="n">R$ 0,84</td><td class="n">R$ 0,00</td><td class="n">R$ 586,82</td><td class="n">R$ 43,89</td><td class="n">R$ 50,23</td><td class="n">R$ 289,90</td><td class="n">26,8%</td></tr>
+<tr><td>2028</td><td class="n">R$ 926,95</td><td class="n">R$ 93,28</td><td class="n">R$ 0,84</td><td class="n">R$ 0,00</td><td class="n">R$ 586,82</td><td class="n">R$ 43,89</td><td class="n">R$ 50,23</td><td class="n">R$ 289,90</td><td class="n">26,8%</td></tr>
+<tr><td>2029</td><td class="n">R$ 925,02</td><td class="n">R$ 92,36</td><td class="n">R$ 15,28</td><td class="n">R$ 0,00</td><td class="n">R$ 578,63</td><td class="n">R$ 51,15</td><td class="n">R$ 56,49</td><td class="n">R$ 289,90</td><td class="n">26,7%</td></tr>
+<tr><td>2030</td><td class="n">R$ 922,53</td><td class="n">R$ 90,62</td><td class="n">R$ 29,99</td><td class="n">R$ 0,00</td><td class="n">R$ 570,43</td><td class="n">R$ 58,41</td><td class="n">R$ 62,20</td><td class="n">R$ 289,90</td><td class="n">26,5%</td></tr>
+<tr><td>2031</td><td class="n">R$ 919,46</td><td class="n">R$ 88,87</td><td class="n">R$ 44,12</td><td class="n">R$ 0,00</td><td class="n">R$ 562,25</td><td class="n">R$ 65,68</td><td class="n">R$ 67,31</td><td class="n">R$ 289,90</td><td class="n">26,2%</td></tr>
+<tr><td>2032</td><td class="n">R$ 915,82</td><td class="n">R$ 87,13</td><td class="n">R$ 57,67</td><td class="n">R$ 0,00</td><td class="n">R$ 554,06</td><td class="n">R$ 72,94</td><td class="n">R$ 71,86</td><td class="n">R$ 289,90</td><td class="n">25,9%</td></tr>
+<tr><td>2033</td><td class="n">R$ 881,78</td><td class="n">R$ 76,65</td><td class="n">R$ 126,84</td><td class="n">R$ 0,00</td><td class="n">R$ 504,91</td><td class="n">R$ 116,52</td><td class="n">R$ 86,97</td><td class="n">R$ 289,90</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 678,29, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Pneu moto 100/80-18</span><span class="meta">NCM 40114000 · cClassTrib 000001 · carga da cadeia 27,7% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p class="nota-ano">Do tipo utilizado em motocicletas</p>
+<p>Hoje: preço R$ 289,90, custo de compra R$ 195,00, dos quais 41,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 114,75. Margem bruta da loja: R$ 94,90.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ICMS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 289,90</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 195,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 94,90</td><td class="n">27,7%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 289,90</td><td class="n">R$ 2,61</td><td class="n">R$ 0,29</td><td class="n">R$ 0,00</td><td class="n">R$ 195,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 94,90</td><td class="n">27,7%</td></tr>
+<tr><td>2027</td><td class="n">R$ 284,16</td><td class="n">R$ 28,59</td><td class="n">R$ 0,26</td><td class="n">R$ 0,00</td><td class="n">R$ 173,38</td><td class="n">R$ 12,97</td><td class="n">R$ 15,88</td><td class="n">R$ 94,90</td><td class="n">26,2%</td></tr>
+<tr><td>2028</td><td class="n">R$ 284,16</td><td class="n">R$ 28,59</td><td class="n">R$ 0,26</td><td class="n">R$ 0,00</td><td class="n">R$ 173,38</td><td class="n">R$ 12,97</td><td class="n">R$ 15,88</td><td class="n">R$ 94,90</td><td class="n">26,2%</td></tr>
+<tr><td>2029</td><td class="n">R$ 283,77</td><td class="n">R$ 28,33</td><td class="n">R$ 4,69</td><td class="n">R$ 0,00</td><td class="n">R$ 170,96</td><td class="n">R$ 15,11</td><td class="n">R$ 17,91</td><td class="n">R$ 94,90</td><td class="n">26,1%</td></tr>
+<tr><td>2030</td><td class="n">R$ 283,20</td><td class="n">R$ 27,82</td><td class="n">R$ 9,20</td><td class="n">R$ 0,00</td><td class="n">R$ 168,54</td><td class="n">R$ 17,26</td><td class="n">R$ 19,76</td><td class="n">R$ 94,90</td><td class="n">26,0%</td></tr>
+<tr><td>2031</td><td class="n">R$ 282,47</td><td class="n">R$ 27,30</td><td class="n">R$ 13,56</td><td class="n">R$ 0,00</td><td class="n">R$ 166,11</td><td class="n">R$ 19,40</td><td class="n">R$ 21,46</td><td class="n">R$ 94,90</td><td class="n">25,8%</td></tr>
+<tr><td>2032</td><td class="n">R$ 281,57</td><td class="n">R$ 26,79</td><td class="n">R$ 17,73</td><td class="n">R$ 0,00</td><td class="n">R$ 163,70</td><td class="n">R$ 21,55</td><td class="n">R$ 22,97</td><td class="n">R$ 94,90</td><td class="n">25,5%</td></tr>
+<tr><td>2033</td><td class="n">R$ 272,54</td><td class="n">R$ 23,69</td><td class="n">R$ 39,20</td><td class="n">R$ 0,00</td><td class="n">R$ 149,18</td><td class="n">R$ 34,43</td><td class="n">R$ 28,46</td><td class="n">R$ 94,90</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 209,65, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Pneu caminhão 295/80 R22.5 (frota)</span><span class="meta">NCM 40112090 · cClassTrib 000001 · carga da cadeia 31,4% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p class="nota-ano">Outros</p>
+<p>Hoje: preço R$ 2.690,00, custo de compra R$ 2.050,00, dos quais 41,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 1.206,36. Margem bruta da loja: R$ 640,00.</p>
+<p>Vendido com NF-e a transportadoras. Hoje o cliente não aproveita crédito do ICMS-ST nem do PIS/COFINS monofásico; com CBS/IBS, uma transportadora do regime regular credita o imposto inteiro.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ICMS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th><th>Custo p/ cliente empresa</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 2.690,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 2.050,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 640,00</td><td class="n">31,4%</td><td class="n">R$ 2.690,00</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 2.690,00</td><td class="n">R$ 24,21</td><td class="n">R$ 2,69</td><td class="n">R$ 0,00</td><td class="n">R$ 2.050,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 640,00</td><td class="n">31,4%</td><td class="n">R$ 2.690,00</td></tr>
+<tr><td>2027</td><td class="n">R$ 2.589,25</td><td class="n">R$ 260,55</td><td class="n">R$ 2,32</td><td class="n">R$ 0,00</td><td class="n">R$ 1.822,70</td><td class="n">R$ 136,32</td><td class="n">R$ 126,55</td><td class="n">R$ 640,00</td><td class="n">28,7%</td><td class="n">R$ 2.326,38</td></tr>
+<tr><td>2028</td><td class="n">R$ 2.589,25</td><td class="n">R$ 260,55</td><td class="n">R$ 2,32</td><td class="n">R$ 0,00</td><td class="n">R$ 1.822,70</td><td class="n">R$ 136,32</td><td class="n">R$ 126,55</td><td class="n">R$ 640,00</td><td class="n">28,7%</td><td class="n">R$ 2.326,38</td></tr>
+<tr><td>2029</td><td class="n">R$ 2.578,44</td><td class="n">R$ 257,46</td><td class="n">R$ 42,60</td><td class="n">R$ 0,00</td><td class="n">R$ 1.797,26</td><td class="n">R$ 158,88</td><td class="n">R$ 141,18</td><td class="n">R$ 640,00</td><td class="n">28,4%</td><td class="n">R$ 2.278,38</td></tr>
+<tr><td>2030</td><td class="n">R$ 2.565,83</td><td class="n">R$ 252,03</td><td class="n">R$ 83,42</td><td class="n">R$ 0,00</td><td class="n">R$ 1.771,82</td><td class="n">R$ 181,44</td><td class="n">R$ 154,01</td><td class="n">R$ 640,00</td><td class="n">28,0%</td><td class="n">R$ 2.230,38</td></tr>
+<tr><td>2031</td><td class="n">R$ 2.551,41</td><td class="n">R$ 246,61</td><td class="n">R$ 122,43</td><td class="n">R$ 0,00</td><td class="n">R$ 1.746,37</td><td class="n">R$ 204,00</td><td class="n">R$ 165,04</td><td class="n">R$ 640,00</td><td class="n">27,6%</td><td class="n">R$ 2.182,37</td></tr>
+<tr><td>2032</td><td class="n">R$ 2.535,20</td><td class="n">R$ 241,18</td><td class="n">R$ 159,65</td><td class="n">R$ 0,00</td><td class="n">R$ 1.720,93</td><td class="n">R$ 226,56</td><td class="n">R$ 174,27</td><td class="n">R$ 640,00</td><td class="n">27,2%</td><td class="n">R$ 2.134,37</td></tr>
+<tr><td>2033</td><td class="n">R$ 2.400,27</td><td class="n">R$ 208,64</td><td class="n">R$ 345,27</td><td class="n">R$ 0,00</td><td class="n">R$ 1.568,27</td><td class="n">R$ 361,91</td><td class="n">R$ 192,00</td><td class="n">R$ 640,00</td><td class="n">23,1%</td><td class="n">R$ 1.846,36</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 1.846,36, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Roda liga leve aro 15</span><span class="meta">NCM 87087090 · cClassTrib 000001 · carga da cadeia 26,9% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p class="nota-ano">Outros</p>
+<p>Hoje: preço R$ 489,90, custo de compra R$ 320,00, dos quais 41,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 188,16. Margem bruta da loja: R$ 169,90.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ICMS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 489,90</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 320,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 169,90</td><td class="n">26,9%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 489,90</td><td class="n">R$ 4,41</td><td class="n">R$ 0,49</td><td class="n">R$ 0,00</td><td class="n">R$ 320,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 169,90</td><td class="n">26,9%</td></tr>
+<tr><td>2027</td><td class="n">R$ 495,56</td><td class="n">R$ 49,87</td><td class="n">R$ 0,44</td><td class="n">R$ 0,00</td><td class="n">R$ 296,61</td><td class="n">R$ 21,26</td><td class="n">R$ 29,05</td><td class="n">R$ 169,90</td><td class="n">27,7%</td></tr>
+<tr><td>2028</td><td class="n">R$ 495,56</td><td class="n">R$ 49,87</td><td class="n">R$ 0,44</td><td class="n">R$ 0,00</td><td class="n">R$ 296,61</td><td class="n">R$ 21,26</td><td class="n">R$ 29,05</td><td class="n">R$ 169,90</td><td class="n">27,7%</td></tr>
+<tr><td>2029</td><td class="n">R$ 494,03</td><td class="n">R$ 49,33</td><td class="n">R$ 8,17</td><td class="n">R$ 0,00</td><td class="n">R$ 291,41</td><td class="n">R$ 24,78</td><td class="n">R$ 32,72</td><td class="n">R$ 169,90</td><td class="n">27,5%</td></tr>
+<tr><td>2030</td><td class="n">R$ 492,15</td><td class="n">R$ 48,34</td><td class="n">R$ 16,00</td><td class="n">R$ 0,00</td><td class="n">R$ 286,21</td><td class="n">R$ 28,30</td><td class="n">R$ 36,04</td><td class="n">R$ 169,90</td><td class="n">27,2%</td></tr>
+<tr><td>2031</td><td class="n">R$ 489,96</td><td class="n">R$ 47,36</td><td class="n">R$ 23,51</td><td class="n">R$ 0,00</td><td class="n">R$ 281,01</td><td class="n">R$ 31,82</td><td class="n">R$ 39,05</td><td class="n">R$ 169,90</td><td class="n">26,9%</td></tr>
+<tr><td>2032</td><td class="n">R$ 487,43</td><td class="n">R$ 46,37</td><td class="n">R$ 30,69</td><td class="n">R$ 0,00</td><td class="n">R$ 275,81</td><td class="n">R$ 35,34</td><td class="n">R$ 41,72</td><td class="n">R$ 169,90</td><td class="n">26,5%</td></tr>
+<tr><td>2033</td><td class="n">R$ 465,48</td><td class="n">R$ 40,46</td><td class="n">R$ 66,96</td><td class="n">R$ 0,00</td><td class="n">R$ 244,61</td><td class="n">R$ 56,45</td><td class="n">R$ 50,97</td><td class="n">R$ 169,90</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 358,06, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Alinhamento</span><span class="meta">NBS 120013110 · cClassTrib 000001 · carga da cadeia 11,4% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p>Hoje: preço R$ 120,00, custo de compra R$ 12,00, dos quais 27,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 8,73. Margem bruta da loja: R$ 97,62.</p>
+<p>Serviço com pouco insumo: a maior parte do preço é mão de obra e máquina, que não geram crédito de CBS/IBS por item.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ISS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 120,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 10,38</td><td class="n">R$ 12,00</td><td class="n">R$ 0,00</td><td class="n">R$ 10,38</td><td class="n">R$ 97,62</td><td class="n">11,4%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 120,00</td><td class="n">R$ 0,99</td><td class="n">R$ 0,11</td><td class="n">R$ 10,38</td><td class="n">R$ 12,00</td><td class="n">R$ 0,00</td><td class="n">R$ 10,38</td><td class="n">R$ 97,62</td><td class="n">11,4%</td></tr>
+<tr><td>2027</td><td class="n">R$ 126,47</td><td class="n">R$ 12,15</td><td class="n">R$ 0,10</td><td class="n">R$ 5,71</td><td class="n">R$ 11,88</td><td class="n">R$ 0,99</td><td class="n">R$ 16,97</td><td class="n">R$ 97,62</td><td class="n">15,9%</td></tr>
+<tr><td>2028</td><td class="n">R$ 126,47</td><td class="n">R$ 12,15</td><td class="n">R$ 0,10</td><td class="n">R$ 5,71</td><td class="n">R$ 11,88</td><td class="n">R$ 0,99</td><td class="n">R$ 16,97</td><td class="n">R$ 97,62</td><td class="n">15,9%</td></tr>
+<tr><td>2029</td><td class="n">R$ 127,66</td><td class="n">R$ 12,24</td><td class="n">R$ 2,02</td><td class="n">R$ 5,10</td><td class="n">R$ 11,82</td><td class="n">R$ 1,15</td><td class="n">R$ 18,21</td><td class="n">R$ 97,62</td><td class="n">16,7%</td></tr>
+<tr><td>2030</td><td class="n">R$ 128,83</td><td class="n">R$ 12,21</td><td class="n">R$ 4,04</td><td class="n">R$ 4,50</td><td class="n">R$ 11,77</td><td class="n">R$ 1,31</td><td class="n">R$ 19,44</td><td class="n">R$ 97,62</td><td class="n">17,5%</td></tr>
+<tr><td>2031</td><td class="n">R$ 130,02</td><td class="n">R$ 12,19</td><td class="n">R$ 6,06</td><td class="n">R$ 3,91</td><td class="n">R$ 11,72</td><td class="n">R$ 1,48</td><td class="n">R$ 20,68</td><td class="n">R$ 97,62</td><td class="n">18,2%</td></tr>
+<tr><td>2032</td><td class="n">R$ 131,20</td><td class="n">R$ 12,16</td><td class="n">R$ 8,06</td><td class="n">R$ 3,33</td><td class="n">R$ 11,67</td><td class="n">R$ 1,64</td><td class="n">R$ 21,91</td><td class="n">R$ 97,62</td><td class="n">18,9%</td></tr>
+<tr><td>2033</td><td class="n">R$ 138,26</td><td class="n">R$ 12,02</td><td class="n">R$ 19,89</td><td class="n">R$ 0,00</td><td class="n">R$ 11,35</td><td class="n">R$ 2,62</td><td class="n">R$ 29,29</td><td class="n">R$ 97,62</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 106,35, com alíquota de 11,30%.</p>
+</div></details>
+<details><summary><span class="nome">Balanceamento (4 rodas)</span><span class="meta">NBS 120013110 · cClassTrib 000001 · carga da cadeia 12,1% hoje → 23,1% em 2033</span></summary><div class="detalhe">
+<p>Hoje: preço R$ 80,00, custo de compra R$ 10,00, dos quais 27,2% são tributos embutidos. Valor do fornecedor sem tributos: R$ 7,28. Margem bruta da loja: R$ 63,08.</p>
+<div class="tabela"><table><thead><tr><th>Ano</th><th>Preço</th><th>CBS</th><th>IBS</th><th>ISS + PIS/COFINS</th><th>Pago ao fornecedor</th><th>Crédito CBS/IBS</th><th>Loja recolhe</th><th>Margem</th><th>Carga da cadeia</th></tr></thead><tbody>
+<tr><td>hoje</td><td class="n">R$ 80,00</td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n">R$ 6,92</td><td class="n">R$ 10,00</td><td class="n">R$ 0,00</td><td class="n">R$ 6,92</td><td class="n">R$ 63,08</td><td class="n">12,1%</td></tr>
+<tr><td>2026 (teste)</td><td class="n">R$ 80,00</td><td class="n">R$ 0,66</td><td class="n">R$ 0,07</td><td class="n">R$ 6,92</td><td class="n">R$ 10,00</td><td class="n">R$ 0,00</td><td class="n">R$ 6,92</td><td class="n">R$ 63,08</td><td class="n">12,1%</td></tr>
+<tr><td>2027</td><td class="n">R$ 84,11</td><td class="n">R$ 8,08</td><td class="n">R$ 0,08</td><td class="n">R$ 3,80</td><td class="n">R$ 9,89</td><td class="n">R$ 0,82</td><td class="n">R$ 11,14</td><td class="n">R$ 63,08</td><td class="n">16,4%</td></tr>
+<tr><td>2028</td><td class="n">R$ 84,11</td><td class="n">R$ 8,08</td><td class="n">R$ 0,08</td><td class="n">R$ 3,80</td><td class="n">R$ 9,89</td><td class="n">R$ 0,82</td><td class="n">R$ 11,14</td><td class="n">R$ 63,08</td><td class="n">16,4%</td></tr>
+<tr><td>2029</td><td class="n">R$ 84,85</td><td class="n">R$ 8,13</td><td class="n">R$ 1,35</td><td class="n">R$ 3,39</td><td class="n">R$ 9,86</td><td class="n">R$ 0,96</td><td class="n">R$ 11,91</td><td class="n">R$ 63,08</td><td class="n">17,1%</td></tr>
+<tr><td>2030</td><td class="n">R$ 85,59</td><td class="n">R$ 8,11</td><td class="n">R$ 2,69</td><td class="n">R$ 2,99</td><td class="n">R$ 9,80</td><td class="n">R$ 1,09</td><td class="n">R$ 12,70</td><td class="n">R$ 63,08</td><td class="n">17,8%</td></tr>
+<tr><td>2031</td><td class="n">R$ 86,32</td><td class="n">R$ 8,09</td><td class="n">R$ 4,02</td><td class="n">R$ 2,60</td><td class="n">R$ 9,77</td><td class="n">R$ 1,23</td><td class="n">R$ 13,48</td><td class="n">R$ 63,08</td><td class="n">18,5%</td></tr>
+<tr><td>2032</td><td class="n">R$ 87,06</td><td class="n">R$ 8,07</td><td class="n">R$ 5,35</td><td class="n">R$ 2,21</td><td class="n">R$ 9,73</td><td class="n">R$ 1,37</td><td class="n">R$ 14,26</td><td class="n">R$ 63,08</td><td class="n">19,2%</td></tr>
+<tr><td>2033</td><td class="n">R$ 91,47</td><td class="n">R$ 7,95</td><td class="n">R$ 13,16</td><td class="n">R$ 0,00</td><td class="n">R$ 9,46</td><td class="n">R$ 2,18</td><td class="n">R$ 18,93</td><td class="n">R$ 63,08</td><td class="n">23,1%</td></tr>
+</tbody></table></div>
+<p class="memoria">Memória de cálculo da Receita (2033, CBS): Operação de consumo com enquadramento legal em LC 214/2025, tributada conforme Tributação integral. A base de cálculo utilizada é de R$ 70,36, com alíquota de 11,30%.</p>
+</div></details>
+</section>
+<section><h2>Hipóteses</h2><ul class="hipoteses">
+<li>O fornecedor mantém o próprio preço sem tributos e só troca os tributos antigos pelos novos. Resíduos de tributo mais acima na cadeia, que também somem, não foram contados: o efeito real nas mercadorias tende a ser um pouco mais favorável.</li>
+<li>Transição da EC 132/2023 e da LC 214/2025: PIS/COFINS extintos e IPI zerado em 2027 (exceto produtos com industrialização na Zona Franca); CBS cheia menos 0,1 p.p. e IBS de 0,1% em 2027 e 2028; ICMS e ISS caem 10% ao ano de 2029 a 2032, enquanto o IBS sobe na mesma proporção; sistema novo completo em 2033.</li>
+<li>Base de CBS/IBS calculada pelo endpoint oficial de base unificada. Na revenda com ICMS-ST não há ICMS destacado, então até 2032 o ICMS embutido no custo integra a base da CBS/IBS da loja.</li>
+<li>A loja está no regime regular de CBS/IBS e credita tudo o que paga ao fornecedor. Despesas gerais (aluguel, energia, equipamentos) também passam a gerar crédito e não foram incluídas: elas melhoram o resultado, principalmente nos serviços.</li>
+<li>Imposto de renda, CSLL, folha e Simples Nacional estão fora do escopo. Uma empresa do Simples pode continuar recolhendo CBS/IBS pelo DAS e deve simular as duas opções com o contador.</li>
+<li>As alíquotas de 2027 em diante são estimativas. Os cálculos com alíquotas informadas saem da calculadora como CALCULO_SIMULADO.</li>
+<li>Preços, custos e volumes são fictícios, na faixa de mercado de 2026.</li>
+<li>Pneus e rodas chegam à loja com ICMS-ST e PIS/COFINS monofásico: hoje a loja não destaca ICMS nem paga PIS/COFINS na revenda.</li>
+<li>Alíquotas de IPI, MVA e ISS são ilustrativas. Confira as da sua UF, do seu município e da TIPI vigente antes de decidir.</li>
+<li>Perfil de custo <b>pneu</b>: Pneu novo da indústria: IPI 9,75% (TIPI 4011.10.00), ICMS 18% com ST (MVA ilustrativa de 42%) e PIS/COFINS monofásico de 11,5% (Lei 10.485/2002, art. 5º).</li>
+<li>Perfil de custo <b>autopeca</b>: Autopeça (roda): IPI ilustrativo de 3,25%, ICMS 18% com ST (MVA ilustrativa de 71,78%) e PIS/COFINS monofásico de 13,1% (Lei 10.485/2002, Anexo I).</li>
+<li>Perfil de custo <b>insumo_oficina</b>: Chumbo, válvula, graxa e energia comprados de fornecedor do regime normal. No lucro presumido a loja não credita nada disso hoje.</li>
+</ul></section>
+</main>
+<footer><div class="wrap">Gerado pelo simulador_rtc, usando a Calculadora de Tributos da Receita Federal (github.com/ReceitaFederal/calculadora-rtc-regime-regular). Simulação para planejamento, sem valor fiscal.</div></footer>
+</body></html>

@@ -1,0 +1,120 @@
+{
+  "empresa": {
+    "nome": "Rodovia Pneus (exemplo)",
+    "descricao": "Revenda de pneus com oficina de alinhamento e balanceamento, em São Paulo/SP. Empresa fictícia.",
+    "uf": "SP",
+    "municipio": 3550308,
+    "regime": "Lucro Presumido"
+  },
+  "cenario": "tcu-cgibs",
+  "notas": [
+    "Preços, custos e volumes são fictícios, na faixa de mercado de 2026.",
+    "Pneus e rodas chegam à loja com ICMS-ST e PIS/COFINS monofásico: hoje a loja não destaca ICMS nem paga PIS/COFINS na revenda.",
+    "Alíquotas de IPI, MVA e ISS são ilustrativas. Confira as da sua UF, do seu município e da TIPI vigente antes de decidir."
+  ],
+  "perfis_custo": {
+    "pneu": {
+      "tipo": "st_monofasico",
+      "descricao": "Pneu novo da indústria: IPI 9,75% (TIPI 4011.10.00), ICMS 18% com ST (MVA ilustrativa de 42%) e PIS/COFINS monofásico de 11,5% (Lei 10.485/2002, art. 5º).",
+      "ipi": 9.75,
+      "icms": 18,
+      "mva": 42,
+      "pis_cofins_mono": 11.5
+    },
+    "autopeca": {
+      "tipo": "st_monofasico",
+      "descricao": "Autopeça (roda): IPI ilustrativo de 3,25%, ICMS 18% com ST (MVA ilustrativa de 71,78%) e PIS/COFINS monofásico de 13,1% (Lei 10.485/2002, Anexo I).",
+      "ipi": 3.25,
+      "icms": 18,
+      "mva": 71.78,
+      "pis_cofins_mono": 13.1
+    },
+    "insumo_oficina": {
+      "tipo": "insumo",
+      "descricao": "Chumbo, válvula, graxa e energia comprados de fornecedor do regime normal. No lucro presumido a loja não credita nada disso hoje.",
+      "icms": 18,
+      "pis_cofins": 9.25
+    }
+  },
+  "produtos": [
+    {
+      "nome": "Pneu 175/70 R13",
+      "tipo": "bem",
+      "ncm": "40111000",
+      "preco": 389.90,
+      "custo": 265.00,
+      "volume_mensal": 120,
+      "composicao_custo": "pneu"
+    },
+    {
+      "nome": "Pneu 195/55 R15",
+      "tipo": "bem",
+      "ncm": "40111000",
+      "preco": 579.90,
+      "custo": 395.00,
+      "volume_mensal": 90,
+      "composicao_custo": "pneu"
+    },
+    {
+      "nome": "Pneu SUV 225/65 R17",
+      "tipo": "bem",
+      "ncm": "40111000",
+      "preco": 949.90,
+      "custo": 660.00,
+      "volume_mensal": 40,
+      "composicao_custo": "pneu"
+    },
+    {
+      "nome": "Pneu moto 100/80-18",
+      "tipo": "bem",
+      "ncm": "40114000",
+      "preco": 289.90,
+      "custo": 195.00,
+      "volume_mensal": 50,
+      "composicao_custo": "pneu"
+    },
+    {
+      "nome": "Pneu caminhão 295/80 R22.5 (frota)",
+      "tipo": "bem",
+      "ncm": "40112090",
+      "preco": 2690.00,
+      "custo": 2050.00,
+      "volume_mensal": 24,
+      "cliente": "empresa",
+      "composicao_custo": "pneu",
+      "observacao": "Vendido com NF-e a transportadoras. Hoje o cliente não aproveita crédito do ICMS-ST nem do PIS/COFINS monofásico; com CBS/IBS, uma transportadora do regime regular credita o imposto inteiro."
+    },
+    {
+      "nome": "Roda liga leve aro 15",
+      "tipo": "bem",
+      "ncm": "87087090",
+      "preco": 489.90,
+      "custo": 320.00,
+      "volume_mensal": 12,
+      "composicao_custo": "autopeca"
+    },
+    {
+      "nome": "Alinhamento",
+      "tipo": "servico",
+      "nbs": "120013110",
+      "preco": 120.00,
+      "custo": 12.00,
+      "volume_mensal": 300,
+      "iss_venda": 5,
+      "pis_cofins_venda": 3.65,
+      "composicao_custo": "insumo_oficina",
+      "observacao": "Serviço com pouco insumo: a maior parte do preço é mão de obra e máquina, que não geram crédito de CBS/IBS por item."
+    },
+    {
+      "nome": "Balanceamento (4 rodas)",
+      "tipo": "servico",
+      "nbs": "120013110",
+      "preco": 80.00,
+      "custo": 10.00,
+      "volume_mensal": 260,
+      "iss_venda": 5,
+      "pis_cofins_venda": 3.65,
+      "composicao_custo": "insumo_oficina"
+    }
+  ]
+}
